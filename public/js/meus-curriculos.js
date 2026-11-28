@@ -4,6 +4,8 @@ const nomesTema = { petroleo: 'Petróleo', mostarda: 'Mostarda', grafite: 'Grafi
 const modeloCard = document.getElementById('modelo-card');
 const itemNovo = document.querySelector('.item-novo');
 
+let lista = [];
+
 function criarCard(curriculo) {
     const card = modeloCard.content.cloneNode(true);
 
@@ -43,13 +45,23 @@ function criarCard(curriculo) {
     itemNovo.before(card);
 }
 
-async function carregarCurriculos() {
-    const resposta = await fetch('/api/curriculos');
-    const lista = await resposta.json();
+function mostrarCurriculos(curriculos) {
+    const cardsAntigos = document.querySelectorAll('.curriculos-lista li:not(.item-novo)');
 
-    lista.forEach((curriculo) => {
+    cardsAntigos.forEach((cardAntigo) => {
+        cardAntigo.remove();
+    });
+
+    curriculos.forEach((curriculo) => {
         criarCard(curriculo);
     });
+}
+
+async function carregarCurriculos() {
+    const resposta = await fetch('/api/curriculos');
+    lista = await resposta.json();
+
+    mostrarCurriculos(lista);
 }
 
 carregarCurriculos();
