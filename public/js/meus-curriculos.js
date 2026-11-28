@@ -1,6 +1,8 @@
 const nomesModelo = { classico: 'Clássico', faixa: 'Faixa', lateral: 'Lateral' };
 const nomesTema = { petroleo: 'Petróleo', mostarda: 'Mostarda', grafite: 'Grafite', musgo: 'Musgo' };
 
+const busca = document.getElementById('busca');
+
 const modeloCard = document.getElementById('modelo-card');
 const itemNovo = document.querySelector('.item-novo');
 
@@ -63,5 +65,13 @@ async function carregarCurriculos() {
 
     mostrarCurriculos(lista);
 }
+
+busca.addEventListener('input', () => {
+    const filtrada = lista.filter((curriculo) => {
+        return curriculo.nome.toLowerCase().includes(busca.value.toLowerCase());
+    });
+
+    mostrarCurriculos(filtrada);
+});
 
 carregarCurriculos();
