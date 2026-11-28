@@ -31,6 +31,10 @@ function criarCard(curriculo) {
 
         if (resposta.ok) {
             item.remove();
+
+            lista = lista.filter((outro) => {
+                return outro.id !== curriculo.id;
+            });
         }
     });
 
@@ -59,6 +63,14 @@ function mostrarCurriculos(curriculos) {
     });
 }
 
+function filtrarCurriculos() {
+    const filtrada = lista.filter((curriculo) => {
+        return curriculo.nome.toLowerCase().includes(busca.value.toLowerCase());
+    });
+
+    mostrarCurriculos(filtrada);
+}
+
 async function carregarCurriculos() {
     const resposta = await fetch('/api/curriculos');
     lista = await resposta.json();
@@ -67,11 +79,7 @@ async function carregarCurriculos() {
 }
 
 busca.addEventListener('input', () => {
-    const filtrada = lista.filter((curriculo) => {
-        return curriculo.nome.toLowerCase().includes(busca.value.toLowerCase());
-    });
-
-    mostrarCurriculos(filtrada);
+    filtrarCurriculos();
 });
 
 carregarCurriculos();
