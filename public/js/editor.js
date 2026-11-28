@@ -217,6 +217,9 @@ async function carregarCurriculo(id) {
     const resposta = await fetch('/api/curriculos/' + id, { method: 'GET' });
 
     if (!resposta.ok) {
+        alert('Currículo não encontrado.');
+        location.href = 'meus-curriculos.html';
+
         return;
     }
 
